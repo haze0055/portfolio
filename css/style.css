@@ -18,3 +18,65 @@ body {
   color: var(--color-text);
   font-family: var(--font-body);
 }
+
+/* custom colors change bootstrap defaults to match the restaurant */
+:root {
+  --bs-body-bg: var(--color-background);
+  --bs-body-color: var(--color-text);
+  --bs-body-font-family: var(--font-body);
+  --bs-border-color: var(--color-border);
+  --bs-secondary-rgb: 115, 121, 110;
+  --bs-success-rgb: 47, 80, 50;
+  --bs-light-rgb: 233, 240, 230;
+  --bs-warning-rgb: 201, 121, 90;
+}
+
+/* nav colors make the links match the restaurant theme */
+.navbar {
+  --bs-navbar-color: var(--color-text);
+  --bs-navbar-hover-color: var(--color-primary-light);
+  --bs-navbar-active-color: var(--color-primary-light);
+}
+
+/* summary hides the browser marker from the menu button */
+.menuToggle {
+  cursor: pointer;
+  list-style: none;
+}
+
+.menuToggle::-webkit-details-marker {
+  display: none;
+}
+
+/* dropdown width keeps the open menu inside the screen */
+.mobileLinks {
+  width: min(340px, calc(100vw - 2rem));
+  z-index: 3;
+}
+
+/* accent color helps the section labels stand out */
+.eyebrow {
+  color: var(--color-accent);
+  letter-spacing: 0.14em;
+}
+
+/* green button shades show the restaurant color on hover */
+.btn-success {
+  --bs-btn-color: var(--color-surface);
+  --bs-btn-bg: var(--color-primary-light);
+  --bs-btn-border-color: var(--color-primary-light);
+  --bs-btn-hover-color: var(--color-surface);
+  --bs-btn-hover-bg: var(--color-primary);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-active-color: var(--color-surface);
+  --bs-btn-active-bg: var(--color-primary);
+  --bs-btn-active-border-color: var(--color-primary);
+}
+
+.btn-outline-success {
+  --bs-btn-color: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary-light);
+  --bs-btn-hover-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-surface-soft);
+  --bs-btn-hover-border-color: var(--color-primary-light);
+}

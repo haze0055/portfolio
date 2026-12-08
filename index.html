@@ -8,8 +8,143 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- responsive layout and navigation classes come from bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- matching symbols come from the bootstrap icons library -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
   </head>
   <body>
+    <!-- semantic header keeps the restaurant name and navigation together -->
+    <header class="border-bottom">
+      <nav class="navbar" aria-label="main navigation">
+        <div class="container py-3">
+          <a class="navbar-brand d-inline-flex align-items-center gap-2 fs-6 fw-bold text-success text-decoration-none" href="#home" aria-label="Plant Palette home">
+            <img src="images/plant-palette-leaf-mark.png" alt="" width="36" height="36" class="rounded-2">
+            <span>Plant Palette</span>
+          </a>
+
+          <!-- desktop flex utilities align the links beside the booking button -->
+          <div class="d-none d-lg-flex align-items-center">
+            <ul class="navbar-nav flex-row gap-2 me-4">
+              <li class="nav-item"><a class="nav-link small px-2 active text-success" aria-current="page" href="#home">Home</a></li>
+              <li class="nav-item"><a class="nav-link small px-2" href="menu.html">Menu</a></li>
+              <li class="nav-item"><a class="nav-link small px-2" href="catering.html">Catering &amp; Events</a></li>
+              <li class="nav-item"><a class="nav-link small px-2" href="#story">Our Story</a></li>
+              <li class="nav-item"><a class="nav-link small px-2" href="#visit">Contact</a></li>
+            </ul>
+            <a class="btn btn-success fw-semibold text-nowrap" href="reservations.html">Reserve a Table</a>
+          </div>
+
+          <!-- AI PROMPT: make the menu responsive on mobile using html css and bootstrap -->
+          <!-- breakpoint utilities show this menu on phones and hide it on larger screens -->
+          <details class="position-relative d-lg-none">
+            <summary class="menuToggle border rounded px-2 py-1 text-success" aria-label="Toggle navigation menu">
+              <i class="bi bi-list" aria-hidden="true"></i>
+            </summary>
+            <div class="mobileLinks position-absolute end-0 top-100 mt-2 bg-white rounded-3 shadow p-3">
+              <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link active text-success" aria-current="page" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+                <li class="nav-item"><a class="nav-link" href="catering.html">Catering &amp; Events</a></li>
+                <li class="nav-item"><a class="nav-link" href="#story">Our Story</a></li>
+                <li class="nav-item"><a class="nav-link" href="#visit">Contact</a></li>
+              </ul>
+              <a class="btn btn-success fw-semibold w-100 mt-3" href="reservations.html">Reserve a Table</a>
+              <p class="small text-secondary mt-3 mb-0">214 Bank Street, Ottawa<br>Tue – Sun · Open for lunch &amp; dinner</p>
+            </div>
+          </details>
+        </div>
+      </nav>
+    </header>
+
+    <!-- main identifies the unique content visitors came to see -->
+    <main>
+      <section class="pt-3 pb-5 py-lg-5" id="home" aria-labelledby="hero-title">
+        <div class="container">
+          <!-- grid classes split the hero into responsive columns -->
+          <div class="row align-items-center g-4 g-lg-5">
+            <!-- picture lets the browser choose an image size that fits the screen -->
+            <!-- order utilities put the food photo before the text on phones -->
+            <div class="col-lg-6 order-1 order-lg-2">
+              <div class="position-relative overflow-hidden">
+                <!-- image utilities keep the food photo flexible and rounded -->
+                <img
+                  class="img-fluid w-100 rounded-3"
+                  src="images/hero-cauliflower-plate.png"
+                  srcset="images/cauliflower-dish-closeup.png 338w, images/hero-cauliflower-plate.png 704w"
+                  sizes="(max-width: 575px) calc(100vw - 2rem), (max-width: 991px) 100vw, 42vw"
+                  alt="Roasted cauliflower steak served with fresh greens and grains"
+                  width="704"
+                  height="420"
+                  fetchpriority="high"
+                >
+                <div class="d-flex align-items-center gap-2 position-absolute bottom-0 start-0 m-3 bg-white rounded-3 shadow-sm p-2">
+                  <span class="d-inline-flex align-items-center justify-content-center rounded-2 flex-shrink-0 bg-light p-1"><img src="images/leaf-outline.png" alt="" width="20" height="20"></span>
+                  <span><strong class="d-block text-success fw-semibold small">On the menu this week</strong><small class="d-block mt-1 text-secondary">Roasted Cauliflower Steak · Autumn special</small></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- this copy introduces the restaurant before visitors explore its menu -->
+            <div class="col-lg-6 order-2 order-lg-1">
+              <div>
+                <p class="eyebrow small fw-bold text-uppercase">Plant-based · Seasonal · Local</p>
+                <h1 class="fw-bold text-success" id="hero-title">Fresh from the field, <span class="text-success">made for the table.</span></h1>
+                <p class="text-secondary lh-base mb-4">A modern vegan kitchen cooking with organic produce from Ottawa Valley farms. Our menu changes with the seasons, so there’s always something new to try.</p>
+                <!-- button classes style each action with bootstrap colors -->
+                <div class="d-flex flex-wrap gap-2">
+                  <a class="btn btn-success fw-semibold" href="reservations.html">Reserve a Table <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                  <a class="btn btn-outline-success fw-semibold" href="menu.html">View Seasonal Menu</a>
+                </div>
+                <div class="d-flex flex-wrap gap-4 mt-4" aria-label="Restaurant highlights">
+                  <div class="d-flex flex-column gap-1"><strong class="text-success">12</strong><small class="text-secondary">local farm partners</small></div>
+                  <div class="d-flex flex-column gap-1"><strong class="text-success">100%</strong><small class="text-secondary">plant-based</small></div>
+                  <div class="d-flex flex-column gap-1"><strong class="text-success">4.8 <i class="bi bi-star-fill text-warning" aria-hidden="true"></i></strong><small class="text-secondary">420+ reviews</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- promise gives visitors a quick reason to trust the way we cook -->
+      <section class="bg-white py-5" aria-labelledby="promise-title">
+        <div class="container">
+          <div class="text-center mx-auto mb-4">
+            <p class="eyebrow small fw-bold text-uppercase">Our Promise</p>
+            <h2 class="fw-bold text-success" id="promise-title">Good food, grown responsibly</h2>
+            <p class="text-secondary small mb-0">Every plate is built around what’s in season and where it came from.</p>
+          </div>
+
+          <!-- even columns make each restaurant value easy to compare -->
+          <!-- cards use responsive columns and gutters to stack on small screens -->
+          <div class="row g-4 w-75 mx-auto">
+            <div class="col-md-4">
+              <article class="text-center mx-auto">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3 bg-light text-success p-2 fs-5"><img src="images/leaf-outline.png" alt="" width="20" height="20"></span>
+                <h3 class="h6 fw-bold text-success mb-1">Seasonal Menus</h3>
+                <p class="text-secondary mb-0">Our menu changes four times a year to follow the harvest.</p>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="text-center mx-auto">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3 bg-light text-success p-2 fs-5"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+                <h3 class="h6 fw-bold text-success mb-1">Locally Sourced</h3>
+                <p class="text-secondary mb-0">Produce comes from 12 family farms within 150 km, named on every menu.</p>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="text-center mx-auto">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3 bg-light text-success p-2 fs-5"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+                <h3 class="h6 fw-bold text-success mb-1">Low-Waste Kitchen</h3>
+                <p class="text-secondary mb-0">Root-to-stem cooking and compostable takeout packaging.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
   </body>
 </html>
