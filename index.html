@@ -38,6 +38,7 @@
 
           <!-- AI PROMPT: make the menu responsive on mobile using html css and bootstrap -->
           <!-- breakpoint utilities show this menu on phones and hide it on larger screens -->
+          <!-- native details open and close the mobile menu without javascript -->
           <details class="position-relative d-lg-none">
             <summary class="menuToggle border rounded px-2 py-1 text-success" aria-label="Toggle navigation menu">
               <i class="bi bi-list" aria-hidden="true"></i>
@@ -69,16 +70,24 @@
             <div class="col-lg-6 order-1 order-lg-2">
               <div class="position-relative overflow-hidden">
                 <!-- image utilities keep the food photo flexible and rounded -->
-                <img
-                  class="img-fluid w-100 rounded-3"
-                  src="images/hero-cauliflower-plate.png"
-                  srcset="images/cauliflower-dish-closeup.png 338w, images/hero-cauliflower-plate.png 704w"
-                  sizes="(max-width: 575px) calc(100vw - 2rem), (max-width: 991px) 100vw, 42vw"
-                  alt="Roasted cauliflower steak served with fresh greens and grains"
-                  width="704"
-                  height="420"
-                  fetchpriority="high"
-                >
+                <!-- mobile source shows a closer food photo and srcset picks a size that fits -->
+                <picture class="d-block">
+                  <source
+                    media="(max-width: 575px)"
+                    srcset="images/cauliflower-dish-closeup.png 338w, images/hero-cauliflower-plate.png 704w"
+                    sizes="(max-width: 575px) calc(100vw - 2rem)"
+                  >
+                  <img
+                    class="img-fluid w-100 rounded-3"
+                    src="images/hero-cauliflower-plate.png"
+                    srcset="images/cauliflower-dish-closeup.png 338w, images/hero-cauliflower-plate.png 704w"
+                    sizes="(max-width: 575px) calc(100vw - 2rem), (max-width: 991px) 100vw, 42vw"
+                    alt="Roasted cauliflower steak served with fresh greens and grains"
+                    width="704"
+                    height="420"
+                    fetchpriority="high"
+                  >
+                </picture>
                 <div class="d-flex align-items-center gap-2 position-absolute bottom-0 start-0 m-3 bg-white rounded-3 shadow-sm p-2">
                   <span class="d-inline-flex align-items-center justify-content-center rounded-2 flex-shrink-0 bg-light p-1"><img src="images/leaf-outline.png" alt="" width="20" height="20"></span>
                   <span><strong class="d-block text-success fw-semibold small">On the menu this week</strong><small class="d-block mt-1 text-secondary">Roasted Cauliflower Steak · Autumn special</small></span>
@@ -144,7 +153,246 @@
           </div>
         </div>
       </section>
+
+      <!-- featured dishes give visitors a first look at the seasonal menu -->
+      <section class="py-5" id="menu" aria-labelledby="dishes-title">
+        <div class="container">
+          <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+              <p class="eyebrow small fw-bold text-uppercase">Chef’s Picks</p>
+              <h2 class="fw-bold text-success mb-0" id="dishes-title">Featured Dishes</h2>
+            </div>
+            <a class="btn btn-outline-success" href="#menu">View featured dishes</a>
+          </div>
+
+          <!-- card classes keep each dish image and description together -->
+          <!-- columns and gutters keep dish cards stacked on small screens -->
+          <div class="row g-4">
+            <div class="col-md-4">
+              <!-- article keeps each dish card as its own piece of menu content -->
+              <article class="card h-100 border-0 shadow-sm">
+                <img class="card-img-top" src="images/featured-cauliflower-dish.png" alt="Roasted cauliflower steak with herbs and vegetables" width="350" height="299" loading="lazy">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between gap-2">
+                    <h3 class="h5 card-title fw-bold text-success">Roasted Cauliflower Steak</h3>
+                    <strong>$24</strong>
+                  </div>
+                  <p class="card-text text-secondary">Chimichurri, charred kale and toasted quinoa pilaf.</p>
+                  <span class="badge bg-light text-success">Vegan</span>
+                  <span class="badge bg-light text-secondary">Gluten free</span>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="card h-100 border-0 shadow-sm">
+                <img class="card-img-top" src="images/black-bean-burger-wide.png" alt="Plant-based black bean burger with tomato and lettuce" width="347" height="209" loading="lazy">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between gap-2">
+                    <h3 class="h5 card-title fw-bold text-success">Smoky Black Bean Burger</h3>
+                    <strong>$19</strong>
+                  </div>
+                  <p class="card-text text-secondary">Avocado smash, heirloom tomato and a whole-grain bun.</p>
+                  <span class="badge bg-light text-success">Vegan</span>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="card h-100 border-0 shadow-sm">
+                <img class="card-img-top" src="images/heirloom-tomatoes-wide.png" alt="Fresh heirloom tomatoes and herbs" width="347" height="209" loading="lazy">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between gap-2">
+                    <h3 class="h5 card-title fw-bold text-success">Heirloom Tomato Salad</h3>
+                    <strong>$16</strong>
+                  </div>
+                  <p class="card-text text-secondary">Ontario tomatoes with basil, crispy chickpeas and olive oil.</p>
+                  <span class="badge bg-light text-success">Vegan</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- story shares how the restaurant works with nearby farms -->
+      <section class="py-5" id="story" aria-labelledby="story-title">
+        <div class="container">
+          <!-- half width columns place the image beside the story on wider screens -->
+          <div class="row align-items-center g-4">
+            <div class="col-md-6">
+              <img class="img-fluid rounded-3" src="images/community-and-dining-room.png" alt="Fresh local vegetables beside the Plant Palette dining room" width="701" height="639" loading="lazy">
+            </div>
+            <div class="col-md-6">
+              <p class="eyebrow small fw-bold text-uppercase">Our Story</p>
+              <h2 class="fw-bold text-success" id="story-title">Rooted in the community</h2>
+              <p class="text-secondary">We started Plant Palette to prove that sustainable food can be indulgent. Today we work with local farmers, bakers and growers just down the road.</p>
+              <!-- list utilities remove bullets so the check marks stand out -->
+              <ul class="list-unstyled">
+                <li class="mb-2"><i class="bi bi-check2 text-success" aria-hidden="true"></i> Every ingredient’s farm is listed on our menu</li>
+                <li class="mb-2"><i class="bi bi-check2 text-success" aria-hidden="true"></i> Monthly community suppers and cooking classes</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Surplus meals donated to local food banks</li>
+              </ul>
+              <a class="btn btn-outline-success mt-2" href="#story">Read our story</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- guest reviews show what diners enjoy about the restaurant -->
+      <section class="bg-light py-5" aria-labelledby="reviews-title">
+        <div class="container">
+          <div class="text-center mb-4">
+            <p class="eyebrow small fw-bold text-uppercase">Reviews</p>
+            <h2 class="fw-bold text-success" id="reviews-title">What our guests say</h2>
+            <p class="text-secondary mb-0"><span class="text-warning">★★★★★</span> <strong>4.8</strong> from 420+ guest reviews</p>
+          </div>
+          <!-- light background and cards help reviews stand apart -->
+          <div class="row g-4">
+            <div class="col-md-4">
+              <!-- blockquote marks the guest words as a review quotation -->
+              <blockquote class="card border-0 h-100">
+                <div class="card-body">
+                  <p class="text-warning" aria-label="5 out of 5 stars">★★★★★</p>
+                  <p>“The cauliflower steak was fresh and full of flavour. I will definitely be back.”</p>
+                  <footer class="small text-secondary">Ottawa guest</footer>
+                </div>
+              </blockquote>
+            </div>
+            <div class="col-md-4">
+              <blockquote class="card border-0 h-100">
+                <div class="card-body">
+                  <p class="text-warning" aria-label="5 out of 5 stars">★★★★★</p>
+                  <p>“A lovely place for seasonal food. There is always something new on the menu.”</p>
+                  <footer class="small text-secondary">Local guest</footer>
+                </div>
+              </blockquote>
+            </div>
+            <div class="col-md-4">
+              <blockquote class="card border-0 h-100">
+                <div class="card-body">
+                  <p class="text-warning" aria-label="5 out of 5 stars">★★★★★</p>
+                  <p>“Friendly staff, thoughtful ingredients and a delicious plant-based burger.”</p>
+                  <footer class="small text-secondary">Restaurant guest</footer>
+                </div>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- opening hours help guests plan their visit -->
+      <section class="py-5" id="visit" aria-labelledby="visit-title">
+        <div class="container">
+          <div class="row g-4 align-items-center">
+            <div class="col-md-6">
+              <p class="eyebrow small fw-bold text-uppercase">Visit Us</p>
+              <h2 class="fw-bold text-success" id="visit-title">Hours &amp; Location</h2>
+              <!-- table wrapper lets the hours fit on narrow screens -->
+              <div class="table-responsive">
+                <table class="table table-borderless">
+                  <!-- caption names the table so screen readers know what the rows show -->
+                  <caption class="visually-hidden">Plant Palette opening hours</caption>
+                  <tbody>
+                    <!-- row scope connects each hour to its day for screen readers -->
+                    <tr><th scope="row">Monday</th><td class="text-end">Closed</td></tr>
+                    <tr><th scope="row">Tuesday – Thursday</th><td class="text-end">11:00 am – 9:00 pm</td></tr>
+                    <tr><th scope="row">Friday – Saturday</th><td class="text-end">11:00 am – 10:00 pm</td></tr>
+                    <tr><th scope="row">Sunday brunch</th><td class="text-end">10:00 am – 3:00 pm</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- address groups the restaurant location and contact details semantically -->
+              <address class="text-secondary">
+                214 Bank Street, Ottawa, ON K2P 1X1<br>
+                <a class="text-success" href="tel:+16135550142">(613) 555-0142</a><br>
+                <a class="text-success" href="mailto:hello@plantpalette.ca">hello@plantpalette.ca</a>
+              </address>
+              <a class="btn btn-success" href="https://maps.google.com/?q=214+Bank+Street+Ottawa+ON" target="_blank" rel="noopener noreferrer">Get directions</a>
+            </div>
+            <div class="col-md-6">
+              <!-- AI PROMPT: show a real map for the restaurant location and in ject it to the page use html css or boostrab only -->
+              <!-- ratio class keeps the map sized to its column -->
+              <div class="ratio ratio-4x3">
+                <iframe
+                  src="https://maps.google.com/maps?q=214%20Bank%20Street%2C%20Ottawa%2C%20ON%20K2P%201X1&amp;output=embed"
+                  title="Map showing Plant Palette at 214 Bank Street in Ottawa"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <p class="small text-secondary mt-2 mb-0">214 Bank Street, Ottawa · <a href="https://maps.google.com/?q=214+Bank+Street+Ottawa+ON" target="_blank" rel="noopener noreferrer">Open directions</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- newsletter invites guests to hear about seasonal menus -->
+      <section class="py-4" id="newsletter" aria-labelledby="newsletter-title">
+        <div class="container">
+          <div class="row align-items-center g-3 bg-success text-white rounded-3 p-4">
+            <div class="col-md-5">
+              <h2 class="fw-bold" id="newsletter-title">Stay in Season</h2>
+              <p class="mb-0">New menus, farm stories and plant-based recipes, once a month.</p>
+            </div>
+            <div class="col-md-7">
+              <!-- form groups the email field and button and checks the address before sending -->
+              <form action="mailto:hello@plantpalette.ca?subject=Newsletter%20signup" method="post" enctype="text/plain">
+                <!-- visually hidden leaves a label for screen readers without adding visible text -->
+                <label class="visually-hidden" for="newsletter-email">Your email address</label>
+                <!-- input group keeps the email box and button together -->
+                <div class="input-group">
+                  <input class="form-control" id="newsletter-email" name="email" type="email" placeholder="Your email address" required>
+                  <!-- btn light stands out on green while text success keeps the label green -->
+                  <button class="btn btn-light text-success" type="submit">Subscribe by email</button>
+                </div>
+              </form>
+              <p class="small mt-2 mb-0">Your email app will open so you can send your sign up request.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <!-- footer keeps the main links and contact details easy to find -->
+    <footer class="bg-success text-white py-5">
+      <div class="container">
+        <!-- four columns organize the footer links hours and contact details -->
+        <div class="row g-4">
+          <div class="col-md-4">
+            <a class="d-inline-flex align-items-center gap-2 text-white fw-bold text-decoration-none mb-3" href="#home">
+              <img src="images/plant-palette-leaf-mark.png" alt="" width="32" height="32">
+              <span>Plant Palette</span>
+            </a>
+            <p class="small">Seasonal, locally sourced plant-based cooking in the heart of Ottawa.</p>
+          </div>
+          <div class="col-6 col-md-2">
+            <h2 class="h6">Explore</h2>
+            <!-- link light keeps these links readable on the green footer -->
+            <ul class="list-unstyled small">
+              <li class="mb-2"><a class="link-light" href="#menu">Menu</a></li>
+              <li class="mb-2"><a class="link-light" href="mailto:hello@plantpalette.ca?subject=Catering%20and%20events">Catering &amp; Events</a></li>
+              <li class="mb-2"><a class="link-light" href="#story">Our Story</a></li>
+              <li><a class="link-light" href="#visit">Contact</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2 class="h6">Hours</h2>
+            <p class="small">Tue – Thu · 11 am – 9 pm<br>Fri – Sat · 11 am – 10 pm<br>Sun · 10 am – 3 pm<br>Mon · Closed</p>
+          </div>
+          <div class="col-md-3">
+            <h2 class="h6">Visit</h2>
+            <address class="small mb-0">
+              214 Bank Street<br>
+              Ottawa, ON K2P 1X1<br>
+              <a class="link-light" href="tel:+16135550142">(613) 555-0142</a><br>
+              <a class="link-light" href="mailto:hello@plantpalette.ca">hello@plantpalette.ca</a>
+            </address>
+          </div>
+        </div>
+        <hr>
+        <p class="small mb-0">© 2026 Plant Palette. All rights reserved.</p>
+      </div>
+    </footer>
 
   </body>
 </html>
