@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reserve a Table | Plant Palette</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!-- shared header repeats the index layout and keeps booking easy to find -->
+    <header class="border-bottom">
+      <nav class="navbar" aria-label="main navigation">
+        <div class="container py-3">
+          <a class="navbar-brand d-inline-flex align-items-center gap-2 fs-6 fw-bold text-success text-decoration-none" href="index.html" aria-label="Plant Palette home">
+            <img src="images/plant-palette-leaf-mark.png" alt="" width="36" height="36" class="rounded-2">
+            <span>Plant Palette</span>
+          </a>
+
+          <!-- flex utilities keep the main links beside the booking action -->
+          <div class="d-none d-lg-flex align-items-center">
+            <ul class="navbar-nav flex-row gap-2 me-4">
+              <li class="nav-item"><a class="nav-link small px-2" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link small px-2" href="menu.html">Menu</a></li>
+              <li class="nav-item"><a class="nav-link small px-2" href="catering.html">Catering &amp; Events</a></li>
+              <li class="nav-item"><a class="nav-link small px-2" href="index.html#story">Our Story</a></li>
+              <li class="nav-item"><a class="nav-link small px-2" href="index.html#visit">Contact</a></li>
+            </ul>
+            <a class="btn btn-success fw-semibold text-nowrap" href="reservations.html" aria-current="page">Reserve a Table</a>
+          </div>
+
+          <!-- details opens the small screen menu without extra javascript -->
+          <details class="position-relative d-lg-none">
+            <summary class="menuToggle border rounded px-2 py-1 text-success" aria-label="Toggle navigation menu">
+              <i class="bi bi-list" aria-hidden="true"></i>
+            </summary>
+            <div class="mobileLinks position-absolute end-0 top-100 mt-2 bg-white rounded-3 shadow p-3">
+              <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+                <li class="nav-item"><a class="nav-link" href="catering.html">Catering &amp; Events</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#story">Our Story</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#visit">Contact</a></li>
+              </ul>
+              <a class="btn btn-success fw-semibold w-100 mt-3" href="reservations.html" aria-current="page">Reserve a Table</a>
+              <p class="small text-secondary mt-3 mb-0">214 Bank Street, Ottawa<br>Tue – Sun · Open for lunch &amp; dinner</p>
+            </div>
+          </details>
+        </div>
+      </nav>
+    </header>
+
+    <!-- page content stays separate from the shared site navigation -->
+    <main>
+      <section class="pt-4 pb-5 py-lg-5" aria-labelledby="reservation-title">
+        <div class="container">
+          <!-- breadcrumb gives guests a clear way back to the menu -->
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb small mb-4">
+              <li class="breadcrumb-item"><a class="link-secondary text-decoration-none" href="index.html">Home</a></li>
+              <li class="breadcrumb-item"><a class="link-secondary text-decoration-none" href="menu.html">Menu</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Reservations</li>
+            </ol>
+          </nav>
+
+          <div class="mb-4">
+            <p class="eyebrow small fw-bold text-uppercase mb-2">Send a reservation request</p>
+            <!-- display size and text color make the page title easy to notice -->
+            <h1 class="display-5 fw-bold text-success mb-2" id="reservation-title">Reserve a Table</h1>
+            <p class="text-secondary mb-0">Tell us when you’re coming and any dietary needs. We’ll review your request and follow up by email.</p>
+          </div>
+
+          <!-- wide columns give the form room while the visit notes stack on phones -->
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-7">
+              <!-- request form gathers the booking choices and guest details together -->
+              <!-- white surface and rounded border separate the form from the cream page -->
+              <form class="bg-white border rounded-4 p-4 p-lg-5" action="mailto:hello@plantpalette.ca?subject=Reservation%20request" method="post" enctype="text/plain">
+                <!-- steps show the order of the request without needing javascript -->
+                <ol class="list-unstyled d-flex flex-wrap align-items-center gap-2 gap-md-3 small mb-4">
+                  <li class="d-flex align-items-center gap-2"><span class="badge rounded-pill bg-success">1</span><strong class="text-success">Booking</strong></li>
+                  <li class="text-secondary" aria-hidden="true">—</li>
+                  <li class="d-flex align-items-center gap-2"><span class="badge rounded-pill bg-success">2</span><strong class="text-success">Your details</strong></li>
+                  <li class="text-secondary" aria-hidden="true">—</li>
+                  <li class="d-flex align-items-center gap-2"><span class="badge rounded-pill bg-light text-secondary">3</span><span class="text-secondary">Confirm</span></li>
+                </ol>
+
+                <h2 class="h5 fw-bold text-success mb-3"><i class="bi bi-calendar-check me-2" aria-hidden="true"></i>Booking Details</h2>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold" for="reservation-date">Date</label>
+                    <input class="form-control" id="reservation-date" name="date" type="date" required>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold" for="party-size">Party size</label>
+                    <select class="form-select" id="party-size" name="party_size" required>
+                      <option value="" selected disabled>Choose guests</option>
+                      <option>1 guest</option>
+                      <option>2 guests</option>
+                      <option>3 guests</option>
+                      <option>4 guests</option>
+                      <option>5 guests</option>
+                      <option>6 guests</option>
+                      <option>7 guests</option>
+                      <option>8 guests</option>
+                    </select>
+                    <p class="form-text mb-0">For 9 or more see <a class="link-success" href="catering.html">private dining</a>.</p>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold" for="seating">Seating</label>
+                    <select class="form-select" id="seating" name="seating" required>
+                      <option value="" selected disabled>Choose seating</option>
+                      <option>Indoor</option>
+                      <option>Patio</option>
+                      <option>No preference</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- arrival time radio pills let guests choose one preferred slot -->
+                <!-- fieldset groups the time choices and legend gives them one shared label -->
+                <fieldset class="mt-4">
+                  <legend class="form-label small fw-semibold mb-2">Preferred time</legend>
+                  <p class="form-text mt-0">Choose a time and we’ll confirm availability with you.</p>
+                  <!-- choice labels work as visible buttons while the radio inputs keep one selection -->
+                  <div class="d-flex flex-wrap gap-2">
+                    <input class="btn-check" id="time-5" name="preferred_time" type="radio" value="5:00 pm" required>
+                    <label class="btn btn-sm btn-outline-secondary" for="time-5">5:00 pm</label>
+                    <input class="btn-check" id="time-530" name="preferred_time" type="radio" value="5:30 pm">
+                    <label class="btn btn-sm btn-outline-secondary" for="time-530">5:30 pm</label>
+                    <input class="btn-check" id="time-6" name="preferred_time" type="radio" value="6:00 pm">
+                    <label class="btn btn-sm btn-outline-secondary" for="time-6">6:00 pm</label>
+                    <input class="btn-check" id="time-630" name="preferred_time" type="radio" value="6:30 pm">
+                    <label class="btn btn-sm btn-outline-secondary" for="time-630">6:30 pm</label>
+                    <input class="btn-check" id="time-7" name="preferred_time" type="radio" value="7:00 pm">
+                    <label class="btn btn-sm btn-outline-secondary" for="time-7">7:00 pm</label>
+                    <input class="btn-check" id="time-730" name="preferred_time" type="radio" value="7:30 pm">
+                    <label class="btn btn-sm btn-outline-secondary" for="time-730">7:30 pm</label>
+                    <input class="btn-check" id="time-8" name="preferred_time" type="radio" value="8:00 pm">
+                    <label class="btn btn-sm btn-outline-secondary" for="time-8">8:00 pm</label>
+                    <input class="btn-check" id="time-830" name="preferred_time" type="radio" value="8:30 pm">
+                    <label class="btn btn-sm btn-outline-secondary" for="time-830">8:30 pm</label>
+                    <input class="btn-check" id="time-9" name="preferred_time" type="radio" value="9:00 pm">
+                    <label class="btn btn-sm btn-outline-secondary" for="time-9">9:00 pm</label>
+                  </div>
+                </fieldset>
+
+                <hr class="my-4">
+
+                <h2 class="h5 fw-bold text-success mb-3"><i class="bi bi-person me-2" aria-hidden="true"></i>Your Details</h2>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" for="full-name">Full name</label>
+                    <input class="form-control" id="full-name" name="name" type="text" autocomplete="name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" for="phone">Phone</label>
+                    <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" for="email">Email</label>
+                    <input class="form-control" id="email" name="email" type="email" autocomplete="email" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" for="occasion">Occasion <span class="text-secondary fw-normal">optional</span></label>
+                    <select class="form-select" id="occasion" name="occasion">
+                      <option value="" selected>Select an occasion</option>
+                      <option>Birthday</option>
+                      <option>Anniversary</option>
+                      <option>Business meal</option>
+                      <option>Other celebration</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- dietary checkboxes let guests select more than one need -->
+                <!-- pill labels use bootstrap button styles but still work as checkboxes -->
+                <fieldset class="mt-4">
+                  <legend class="form-label small fw-semibold mb-2">Dietary needs or allergies</legend>
+                  <div class="d-flex flex-wrap gap-2">
+                    <div>
+                      <input class="btn-check" id="allergy-nuts" name="dietary_needs" type="checkbox" value="Nut allergy">
+                      <label class="btn btn-sm btn-outline-secondary rounded-pill" for="allergy-nuts">Nut allergy</label>
+                    </div>
+                    <div>
+                      <input class="btn-check" id="diet-gluten" name="dietary_needs" type="checkbox" value="Gluten-free">
+                      <label class="btn btn-sm btn-outline-secondary rounded-pill" for="diet-gluten">Gluten-free</label>
+                    </div>
+                    <div>
+                      <input class="btn-check" id="diet-soy" name="dietary_needs" type="checkbox" value="Soy-free">
+                      <label class="btn btn-sm btn-outline-secondary rounded-pill" for="diet-soy">Soy-free</label>
+                    </div>
+                    <div>
+                      <input class="btn-check" id="diet-other" name="dietary_needs" type="checkbox" value="Other">
+                      <label class="btn btn-sm btn-outline-secondary rounded-pill" for="diet-other"><i class="bi bi-plus me-1" aria-hidden="true"></i>Other</label>
+                    </div>
+                  </div>
+                  <p class="form-text mb-0">Please describe other needs in your special requests below.</p>
+                </fieldset>
+
+                <div class="mt-4">
+                  <label class="form-label small fw-semibold" for="special-requests">Special requests</label>
+                  <textarea class="form-control" id="special-requests" name="special_requests" rows="3" placeholder="High chair, accessibility needs, celebrations"></textarea>
+                </div>
+
+                <div class="form-check mt-3">
+                  <!-- checkbox label stays clickable because it points to the input id -->
+                  <input class="form-check-input" id="newsletter-opt-in" name="newsletter" type="checkbox" value="Yes">
+                  <label class="form-check-label small text-secondary" for="newsletter-opt-in">Include a request for a reminder and the Stay in Season newsletter</label>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+                  <!-- mailto sends the request through the guests email app instead of a booking server -->
+                  <button class="btn btn-success fw-semibold" type="submit">Send Reservation Request <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></button>
+                  <span class="small text-secondary"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Free cancellation up to 2 hours before</span>
+                </div>
+                <p class="small text-secondary mt-3 mb-0">Your email app will open with these details so you can send your request. We’ll follow up to confirm the table.</p>
+              </form>
+            </div>
+
+            <!-- sidebar keeps visit tips and directions separate from the form fields -->
+            <aside class="col-lg-5" aria-label="Reservation information">
+              <div class="bg-success text-white rounded-4 p-4 mb-3">
+                <h2 class="h5 fw-bold">Your reservation request</h2>
+                <p class="small text-white-50">Choose the date, time and party size in the form. We’ll check availability and confirm by email.</p>
+                <ul class="list-unstyled small mb-0">
+                  <li class="d-flex gap-2 mb-2"><i class="bi bi-calendar3 text-white-50" aria-hidden="true"></i><span>Date of your choice</span></li>
+                  <li class="d-flex gap-2 mb-2"><i class="bi bi-clock text-white-50" aria-hidden="true"></i><span>Your preferred time</span></li>
+                  <li class="d-flex gap-2 mb-2"><i class="bi bi-people text-white-50" aria-hidden="true"></i><span>Party size and seating</span></li>
+                  <li class="d-flex gap-2"><i class="bi bi-leaf text-white-50" aria-hidden="true"></i><span>Dietary needs you share</span></li>
+                </ul>
+              </div>
+
+              <!-- good to know card uses small icons to make visit details quick to scan -->
+              <div class="bg-white border rounded-4 p-4">
+                <h2 class="h5 fw-bold text-success mb-3">Good to know</h2>
+                <div class="d-flex gap-3 mb-3">
+                  <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-light text-success flex-shrink-0 p-2"><i class="bi bi-clock" aria-hidden="true"></i></span>
+                  <p class="small mb-0"><strong class="d-block text-success">We hold tables for 15 minutes</strong><span class="text-secondary">Running late? Give us a call.</span></p>
+                </div>
+                <div class="d-flex gap-3 mb-3">
+                  <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-light text-success flex-shrink-0 p-2"><i class="bi bi-person" aria-hidden="true"></i></span>
+                  <p class="small mb-0"><strong class="d-block text-success">Groups of 9 or more</strong><span class="text-secondary">See <a class="link-success" href="catering.html">Catering &amp; Events</a> for private dining.</span></p>
+                </div>
+                <div class="d-flex gap-3">
+                  <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-light text-success flex-shrink-0 p-2"><i class="bi bi-universal-access" aria-hidden="true"></i></span>
+                  <p class="small mb-0"><strong class="d-block text-success">Fully accessible</strong><span class="text-secondary">Step-free entrance and washroom.</span></p>
+                </div>
+
+                <!-- map embed reuses the restaurant location shown on the home page -->
+                <!-- frame ratio keeps the map shape steady as the sidebar changes width -->
+                <div class="ratio ratio-4x3 rounded-3 overflow-hidden mt-3">
+                  <iframe
+                    src="https://maps.google.com/maps?q=214%20Bank%20Street%2C%20Ottawa%2C%20ON%20K2P%201X1&amp;output=embed"
+                    title="Map showing Plant Palette at 214 Bank Street in Ottawa"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+                <div class="d-flex justify-content-between gap-2 mt-3 small">
+                  <span>214 Bank Street, Ottawa</span>
+                  <a class="link-success fw-semibold text-nowrap" href="https://maps.google.com/?q=214+Bank+Street+Ottawa+ON" target="_blank" rel="noopener noreferrer">Directions <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white py-5" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-md-4">
+              <p class="eyebrow small fw-bold text-uppercase mb-2">Help</p>
+              <h2 class="h2 fw-bold text-success" id="faq-title">Frequently Asked Questions</h2>
+              <p class="text-secondary mb-0">Can’t find your answer? Call us at <a class="link-success" href="tel:+16135550142">(613) 555-0142</a>.</p>
+            </div>
+            <div class="col-md-8">
+              <!-- native details keep answers openable without extra javascript -->
+              <!-- answers stay hidden until a guest opens the matching summary question -->
+              <details class="border-bottom py-3" open>
+                <summary class="fw-semibold text-success">Can you accommodate allergies?</summary>
+                <p class="small text-secondary mt-2 mb-0">Yes. Add allergies to your request and tell your server when you arrive. Every menu item lists gluten and nut information, and our team can help with other needs.</p>
+              </details>
+              <details class="border-bottom py-3">
+                <summary class="fw-semibold text-success">What is your cancellation policy?</summary>
+                <p class="small text-secondary mt-2 mb-0">Please let us know at least two hours before your booking if your plans change.</p>
+              </details>
+              <details class="border-bottom py-3">
+                <summary class="fw-semibold text-success">Do you take walk ins?</summary>
+                <p class="small text-secondary mt-2 mb-0">Walk ins are welcome when tables are available. Reserving ahead is best for weekend evenings.</p>
+              </details>
+              <details class="border-bottom py-3">
+                <summary class="fw-semibold text-success">Is the restaurant family friendly?</summary>
+                <p class="small text-secondary mt-2 mb-0">Yes. Let us know if you need a high chair or extra space for your group.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- site footer repeats the home layout with links suited to reservations -->
+    <footer class="bg-success text-white py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <a class="d-inline-flex align-items-center gap-2 text-white fw-bold text-decoration-none mb-3" href="index.html">
+              <img src="images/plant-palette-leaf-mark.png" alt="" width="32" height="32">
+              <span>Plant Palette</span>
+            </a>
+            <p class="small">Seasonal, locally sourced plant-based cooking in the heart of Ottawa.</p>
+          </div>
+          <div class="col-6 col-md-2">
+            <h2 class="h6">Explore</h2>
+            <ul class="list-unstyled small">
+              <li class="mb-2"><a class="link-light" href="menu.html">Menu</a></li>
+              <li class="mb-2"><a class="link-light" href="catering.html">Catering &amp; Events</a></li>
+              <li class="mb-2"><a class="link-light" href="index.html#story">Our Story</a></li>
+              <li><a class="link-light" href="index.html#visit">Contact</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2 class="h6">Hours</h2>
+            <p class="small">Tue – Thu · 11 am – 9 pm<br>Fri – Sat · 11 am – 10 pm<br>Sun · 10 am – 3 pm<br>Mon · Closed</p>
+          </div>
+          <div class="col-md-3">
+            <h2 class="h6">Visit</h2>
+            <address class="small mb-0">
+              214 Bank Street<br>
+              Ottawa, ON K2P 1X1<br>
+              <a class="link-light" href="tel:+16135550142">(613) 555-0142</a><br>
+              <a class="link-light" href="mailto:hello@plantpalette.ca">hello@plantpalette.ca</a>
+            </address>
+          </div>
+        </div>
+        <hr>
+        <p class="small mb-0">© 2026 Plant Palette. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
